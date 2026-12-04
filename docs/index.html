@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="搜索和浏览浙江省政务数据资源的目录快照。">
+    <meta name="theme-color" content="#f4f6f2">
+    <title>浙江政务数据目录</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./catalog.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>政务数据浏览器</a>
+        <nav aria-label="相关链接">
+          <a href="https://hzdata.coze.site/api/tables?page=1&amp;size=5">数据来源 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Monica-423/zhejiang-data-catalog">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <h1 id="title">浙江政务数据目录</h1>
+          <p>按资源名、提供单位或资源编码查找浙江省政务数据。</p>
+        </div>
+        <div class="hero-pattern" aria-hidden="true"><div></div></div>
+      </section>
+
+      <dl class="metrics" aria-label="目录统计">
+        <div><dt>目录资源</dt><dd id="metric-total">—</dd></div>
+        <div><dt>无条件开放</dt><dd id="metric-open">—</dd></div>
+        <div><dt>受限开放</dt><dd id="metric-restricted">—</dd></div>
+      </dl>
+
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <h2 id="catalog-title">浏览资源</h2>
+          <p id="snapshot-date"></p>
+        </div>
+
+        <form id="filters" role="search" class="filters">
+          <label class="search-field">
+            <span class="field-label">关键词</span>
+            <span class="search-wrap">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="query" type="search" placeholder="例如 高速公路桥梁" autocomplete="off" disabled>
+            </span>
+          </label>
+          <label>
+            <span class="field-label">开放方式</span>
+            <select id="access" disabled><option value="">全部方式</option></select>
+          </label>
+          <label>
+            <span class="field-label">提供单位</span>
+            <select id="provider" disabled><option value="">全部单位</option></select>
+          </label>
+          <button id="clear-filters" class="reset" type="button" disabled>清除筛选</button>
+        </form>
+
+        <div class="result-summary">
+          <p id="status" role="status" aria-live="polite">正在加载目录…</p>
+          <a id="download" href="./data/catalog.json" download="zhejiang-catalog.json" hidden>下载目录 JSON <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="table-panel" id="table-panel" hidden>
+          <table>
+            <caption class="sr-only">政务数据资源搜索结果</caption>
+            <thead>
+              <tr><th scope="col">资源名称</th><th scope="col">提供单位</th><th scope="col">开放方式</th><th scope="col" class="count">数据行数</th></tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+
+        <div class="empty" id="empty" hidden></div>
+
+        <nav id="pagination" class="pagination" aria-label="搜索结果分页" hidden>
+          <button id="previous" type="button">上一页</button>
+          <span id="position"></span>
+          <button id="next" type="button">下一页</button>
+        </nav>
+      </section>
+
+      <footer class="footer">
+        <p>目录快照演示。开放方式和数据行数均来自源目录的标注。</p>
+      </footer>
+    </main>
+
+    <dialog id="detail" aria-labelledby="detail-title">
+      <form method="dialog"><button class="close" aria-label="关闭资源详情" autofocus>×</button></form>
+      <h2 id="detail-title"></h2>
+      <dl id="detail-fields"></dl>
+    </dialog>
+  </body>
+</html>
